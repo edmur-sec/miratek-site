@@ -1,0 +1,167 @@
+/* Общее для всех страниц: переменные и темы, сброс, пометка, язык и тема, кнопки */
+:root {
+  --font: "Inter", Arial, sans-serif;
+  --accent: #cc2a5b;
+  --button: #c13b62;
+  --link: #c2410c;
+  --bg: #fff;
+  --gray-bg: #f5f5f5;
+  --menu-bg: #ebebeb;
+  --map-bg: #e5e3df;
+  --text: #000;
+  --text-soft: #333;
+  --text-muted: #666;
+  --contacts-bg: #333;
+  --contacts-title: #f47c99;
+  --leading: 1.45;
+  --gutter: 20px;
+  --container: 100%;
+}
+
+/* Атрибут ставит js/theme.js */
+:root[data-theme="dark"] {
+  --accent: #f2708f;
+  --link: #ff8562;
+  --bg: #121518;
+  --gray-bg: #1a1e22;
+  --menu-bg: #252a2f;
+  --map-bg: #2a2f35;
+  --text: #ececec;
+  --text-soft: #ececec;
+  --text-muted: #adb3b9;
+  --contacts-bg: #23282d;
+  --contacts-title: #f2708f;
+  color-scheme: dark;
+}
+
+@media (min-width: 641px) {
+  :root { --leading: 1.55; --container: 640px; }
+}
+
+@media (min-width: 961px) {
+  :root { --container: 960px; }
+}
+
+@media (min-width: 1201px) {
+  :root { --container: 1200px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 16px / var(--leading) var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration: none; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Пометка «Учебный проект» */
+.notice {
+  padding: 8px var(--gutter);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: center;
+  color: #000;
+  background: #ffd966;
+}
+
+.bottom-strip {
+  display: grid;
+  place-items: center;
+  min-height: 71px;
+  padding: 10px var(--gutter);
+  font-size: 14px;
+  text-align: center;
+  color: #a6a6a6;
+  background: #000;
+}
+
+/* Переключатели языка и темы */
+.tools { display: flex; align-items: center; }
+
+.tools__item {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+}
+
+.tools__item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tools__item:hover { color: var(--accent); }
+
+/* На кнопке значок темы, которая включится */
+.theme-toggle__sun, [data-theme="dark"] .theme-toggle__moon { display: none; }
+[data-theme="dark"] .theme-toggle__sun { display: block; }
+
+/* Кнопки */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 10px 45px;
+  border: 0;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: #fff;
+  background: var(--button);
+  cursor: pointer;
+  transition: box-shadow .2s ease-in-out;
+}
+
+.button:hover, .button:focus-visible { box-shadow: 0 0 20px rgb(0 0 0 / .7); }
+
+@media (min-width: 1201px) {
+  .button { padding-inline: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
